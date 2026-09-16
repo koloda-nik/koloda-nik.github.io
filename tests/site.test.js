@@ -43,6 +43,16 @@ test('contact links and requested HR illustration are preserved', () => {
   assert.match(opportunity, /Ситуация[\s\S]*?svmos6-in-page.png/);
 });
 
+test('case buttons lead to the requested project and Figma pages', () => {
+  const neural = fs.readFileSync(path.join(root, 'cases/neural.html'), 'utf8');
+  const museum = fs.readFileSync(path.join(root, 'cases/museum.html'), 'utf8');
+  assert.match(neural, /href="https:\/\/lk\.index-5\.ru\/ru\/auth\/login"/);
+  assert.match(neural, /href="https:\/\/www\.figma\.com\/design\/hCXrkDvTjqjXEMDtlwl01W\/[^" ]+\?node-id=1-6947&amp;t=ecVfVd4uHgf9VKFw-1"/);
+  assert.match(museum, /href="https:\/\/museummhat\.ru\/"/);
+  assert.match(museum, /href="https:\/\/www\.figma\.com\/design\/hCXrkDvTjqjXEMDtlwl01W\/[^" ]+\?node-id=0-1&amp;t=ecVfVd4uHgf9VKFw-1"/);
+  assert.doesNotMatch(museum, /mxatmuseum\.com/);
+});
+
 test('browser titles match the portfolio naming', () => {
   assert.match(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), /<title>Kolodeznev\.Portfolio<\/title>/);
   assert.match(fs.readFileSync(path.join(root, 'cases/opportunity.html'), 'utf8'), /<title>Среда возможностей<\/title>/);
