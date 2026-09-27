@@ -43,6 +43,15 @@ test('contact links and requested HR illustration are preserved', () => {
   assert.match(opportunity, /Ситуация[\s\S]*?svmos6-in-page.png/);
 });
 
+test('HR case describes reduced task completion time', () => {
+  const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const opportunity = fs.readFileSync(path.join(root, 'cases/opportunity.html'), 'utf8');
+  for (const html of [home, opportunity]) {
+    assert.match(html, /время выполнения ключевых действий на платформе сократилось на 46%/);
+    assert.doesNotMatch(html, /скорость выполнения ключевых действий/);
+  }
+});
+
 test('case buttons lead to the requested project and Figma pages', () => {
   const neural = fs.readFileSync(path.join(root, 'cases/neural.html'), 'utf8');
   const museum = fs.readFileSync(path.join(root, 'cases/museum.html'), 'utf8');
