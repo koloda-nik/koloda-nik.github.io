@@ -4,23 +4,27 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const pages = ['index.html', 'cases/opportunity.html', 'cases/neural.html', 'cases/museum.html'];
+const casePages = ['cases/opportunity.html', 'cases/neural.html', 'cases/museum.html'];
+const pages = ['index.html', ...casePages];
 
 for (const page of pages) {
   test(`${page}: local assets and navigation targets exist`, () => {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
     assert.match(html, /lang="ru"/);
     assert.match(html, /name="viewport"/);
-    assert.match(html, /rel="icon" type="image\/png" href="(?:\.\.\/|\.\/)pictures\/profile\.png"/);
-    assert.match(html, /<footer class="site-footer"><span>v\. 0\.2<\/span><span>© 2026<\/span><\/footer>/);
-    assert.doesNotMatch(html, /cursor-glow|href="#"|href="mailto:"/);
+    if (casePages.includes(page)) {
+      assert.match(html, /rel="icon" type="image\/png" href="(?:\.\.\/|\.\/)pictures\/profile\.png"/);
+      assert.match(html, /<footer class="site-footer"><span>v\. 0\.2<\/span><span>© 2026<\/span><\/footer>/);
+      assert.doesNotMatch(html, /href="mailto:"/);
+    }
+    assert.doesNotMatch(html, /cursor-glow|href="#"/);
     for (const [, url] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
       if (/^(?:https?:|mailto:)/.test(url)) continue;
       const localPath = url.split('?')[0];
       assert.ok(fs.existsSync(path.resolve(root, path.dirname(page), localPath)), `${page}: missing ${url}`);
     }
     for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
-      assert.match(img, /alt="[^"]+"/);
+      assert.match(img, /alt="[^"]*"/);
       assert.match(img, /width="\d+" height="\d+"/);
       const src = img.match(/src="([^"]+)"/)[1];
       if (src.endsWith('.png')) {
@@ -34,22 +38,19 @@ for (const page of pages) {
   });
 }
 
-test('contact links and requested HR illustration are preserved', () => {
+test('contact links and requested HR illustration are available', () => {
   const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(home, /href="https:\/\/t.me\/PanKoloda"/);
   assert.match(home, /href="mailto:kolodeznev.n@gmail.com"/);
-  assert.match(home, /aria-disabled="true"/);
+  assert.equal((home.match(/В разработке<\/span>/g) || []).length, 3);
   const opportunity = fs.readFileSync(path.join(root, 'cases/opportunity.html'), 'utf8');
   assert.match(opportunity, /Ситуация[\s\S]*?svmos6-in-page.png/);
 });
 
 test('HR case describes reduced task completion time', () => {
-  const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const opportunity = fs.readFileSync(path.join(root, 'cases/opportunity.html'), 'utf8');
-  for (const html of [home, opportunity]) {
-    assert.match(html, /время выполнения ключевых действий на платформе сократилось на 46%/);
-    assert.doesNotMatch(html, /скорость выполнения ключевых действий/);
-  }
+  assert.match(opportunity, /время выполнения ключевых действий на платформе сократилось на 46%/);
+  assert.doesNotMatch(opportunity, /скорость выполнения ключевых действий/);
 });
 
 test('case buttons lead to the requested project and Figma pages', () => {
@@ -69,15 +70,14 @@ test('browser titles match the portfolio naming', () => {
   assert.match(fs.readFileSync(path.join(root, 'cases/museum.html'), 'utf8'), /<title>Музей МХАТ<\/title>/);
 });
 
-test('hero frame improves readability without changing the release version', () => {
+test('temporary home provides all presentation slides, links, and the original PDF', () => {
   const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
-  assert.match(home, /<div class="hero-frame">/);
-  assert.match(css, /\.hero-frame \{[^}]*width: 624px;[^}]*padding: 32px;[^}]*border-radius: 24px;/);
-  assert.match(css, /\.hero-frame:hover[^}]*background: #fff;[^}]*box-shadow:/);
-  assert.match(css, /\.hero-frame:hover[^}]*\.contact-links a[^}]*background: var\(--ink\); color: #fff;/);
-  assert.match(home, /<span>v\. 0\.2<\/span>/);
-  assert.doesNotMatch(home, /v\. 0\.3/);
+  assert.match(home, /Сайт в процессе редизайна/);
+  assert.match(home, /id="watch" href="\.\/assets\/holding\/portfolio\.pdf"/);
+  assert.match(home, /download="Portfolio Presentation\.pdf"/);
+  assert.equal((home.match(/class="slide"/g) || []).length, 9);
+  assert.equal((home.match(/class="slide-link"/g) || []).length, 5);
+  assert.equal(fs.readFileSync(path.join(root, 'assets/holding/portfolio.pdf')).subarray(0, 5).toString(), '%PDF-');
 });
 
 test('requested typography and image scale is applied exactly', () => {
@@ -92,7 +92,7 @@ test('requested typography and image scale is applied exactly', () => {
   assert.match(css, /\.case-content p, \.case-content li \{[^}]*font-size: 18px;/);
   assert.match(css, /\.home-hero__portrait \{[^}]*width: 160px; height: 160px;/);
   assert.match(css, /\.project-icon \{[^}]*flex: 0 0 85px; width: 85px; height: 85px;/);
-  for (const page of pages) {
+  for (const page of casePages) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
     for (const [image] of html.matchAll(/<img class="project-icon"[^>]*>/g)) {
       assert.match(image, /width="85" height="85"/);

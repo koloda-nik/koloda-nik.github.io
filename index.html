@@ -1,75 +1,108 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Портфолио продуктового дизайнера Никиты Колодезнева" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио продуктового дизайнера Никиты Колодезнева">
   <title>Kolodeznev.Portfolio</title>
-  <link rel="icon" type="image/png" href="./pictures/profile.png" />
-  <link rel="preload" href="./assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./styles.css?v=0.2-type-scale" />
+  <link rel="icon" type="image/svg+xml" href="./assets/holding/logo.svg">
+  <link rel="stylesheet" href="./holding.css">
+  <script src="./holding.js" defer></script>
 </head>
 <body>
-  <div class="dot-grid" aria-hidden="true"></div>
-
-  <header class="home-hero">
-    <div class="hero-frame">
-      <img class="home-hero__portrait" src="./pictures/profile.png" alt="Никита Колодезнев" width="285" height="285" decoding="async" fetchpriority="high">
-      <h1>Колодезнев Никита</h1>
-      <p>Продуктовый дизайнер с опытом работы в области цифровых продуктов для B2C, B2B, и в контуре госструктур</p>
-      <nav class="contact-links" aria-label="Контакты">
-        <a href="https://t.me/PanKoloda"><span class="ui-icon icon-telegram" aria-hidden="true"></span>Телеграм</a>
-        <a href="mailto:kolodeznev.n@gmail.com"><span class="ui-icon icon-mail" aria-hidden="true"></span>Почта</a>
-        <button type="button" aria-disabled="true" title="Резюме скоро появится" aria-label="Резюме — скоро"><span class="ui-icon icon-resume" aria-hidden="true"></span>Резюме</button>
-      </nav>
-    </div>
+  <header class="brand">
+    <img src="./assets/holding/logo.svg" width="34" height="34" alt="Никита Колодезнев">
   </header>
 
-  <main class="home-main">
-    <div class="section-title"><h2>/ Главные кейсы</h2><strong>3</strong></div>
+  <main class="holding">
+    <div class="intro">
+      <h1>Сайт в процессе редизайна</h1>
+      <p>В данный момент я готовлю более классный вариант, нужно ещё время. А пока предлагаю ознакомиться с моей презентацией</p>
+    </div>
 
-    <article class="home-case">
-      <a class="opportunity-preview" href="./cases/opportunity.html" aria-label="Открыть кейс Среда возможностей">
-        <img src="./pictures/svmos.png" alt="Интерфейс HR-платформы «Среда возможностей»" width="1275" height="825" decoding="async" loading="lazy">
-      </a>
-      <div class="project-summary">
-        <div class="project-heading">
-          <img class="project-icon" src="./pictures/logo-svmos.svg" alt="Логотип проекта «Среда возможностей»" width="85" height="85" decoding="async" loading="lazy">
-          <div><h3>Среда возможностей</h3><p>Продуктовый дизайнер · 2025 - сейчас</p><p>Госорганизация · HRTech · EdTech</p></div>
-        </div>
-        <p class="project-description">Редизайн HR-платформы и портала корпоративного обучения в контуре Правительства Москвы. Исследовал потребности сотрудников, обновлял пользовательские сценарии и дизайн-систему, проектировал адаптивные страницы. По итогам тестирования время выполнения ключевых действий на платформе сократилось на 46%.</p>
-        <a class="button-link" href="./cases/opportunity.html">Подробнее о кейсе <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></a>
-      </div>
-    </article>
+    <figure class="cover">
+      <figcaption>Презентация портфолио.pdf</figcaption>
+      <img src="./assets/holding/cover.webp" width="1400" height="785" alt="Обложка портфолио Никиты Колодезнева">
+    </figure>
 
-    <article class="home-case">
-      <a class="neural-preview" href="./cases/neural.html" aria-label="Открыть кейс Нейросети">
-        <img src="./pictures/index5.png" alt="Интерфейсы ВКС-платформы Index5" width="1275" height="825" decoding="async" loading="lazy">
+    <div class="presentation-actions">
+      <a class="pill pill--dark" id="watch" href="./assets/holding/portfolio.pdf">
+        <img src="./assets/holding/watch.svg" width="24" height="24" alt="">Смотреть
       </a>
-      <div class="project-summary">
-        <div class="project-heading">
-          <img class="project-icon" src="./pictures/neiro-logo.svg" alt="Логотип кейса «Нейросети»" width="85" height="85" decoding="async" loading="lazy">
-          <div><h3>Нейросети</h3><p>UX/UI-дизайнер · 2024 - 2025</p><p>B2B · SaaS · CommsTech</p></div>
-        </div>
-        <p class="project-description">Проектировал функции ВКС-платформы для бизнеса и государственных организаций: управление сотрудниками, создание конференций и отчёты по встречам. Прорабатывал пользовательские сценарии, интерфейсы и компоненты дизайн-системы — от прототипа до запуска.</p>
-        <a class="button-link" href="./cases/neural.html">Подробнее о кейсах <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></a>
-      </div>
-    </article>
-
-    <article class="home-case home-case--last">
-      <a class="museum-preview" href="./cases/museum.html" aria-label="Открыть кейс Музей МХАТ">
-        <img src="./pictures/mhat.png" alt="Сайт Музея МХАТ и адаптивные версии" width="1275" height="825" decoding="async" loading="lazy">
+      <a class="pill" href="./assets/holding/portfolio.pdf" download="Portfolio Presentation.pdf">
+        <img src="./assets/holding/download.svg" width="24" height="24" alt="">Скачать
       </a>
-      <div class="project-summary">
-        <div class="project-heading">
-          <img class="project-icon" src="./pictures/mhat-logo.svg" alt="Логотип Музея МХАТ" width="85" height="85" decoding="async" loading="lazy">
-          <div><h3>Музей МХАТ</h3><p>Ведущий веб-дизайнер · 2021 - 2024</p><p>Госорганизация · Корпоративный сайт</p></div>
-        </div>
-        <p class="project-description">Спроектировал удобный сайт, который упростил поиск мероприятий и покупку билетов, повысил эффективность цифровых каналов музея и снизил нагрузку на сотрудников, консультирующих посетителей.</p>
-        <a class="button-link" href="./cases/museum.html">Подробнее о кейсе <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></a>
-      </div>
-    </article>
+    </div>
   </main>
-  <footer class="site-footer"><span>v. 0.2</span><span>© 2026</span></footer>
-  <script src="./script.js"></script>
+
+  <footer class="dock" aria-label="Разделы и контакты">
+    <div class="sections">
+      <button type="button" class="section-button" aria-label="Проекты — в разработке">
+        <img src="./assets/holding/work.svg" width="24" height="24" alt=""><span aria-hidden="true">В разработке</span>
+      </button>
+      <button type="button" class="section-button" aria-label="Досье — в разработке">
+        <img src="./assets/holding/profile.svg" width="24" height="24" alt=""><span aria-hidden="true">В разработке</span>
+      </button>
+      <button type="button" class="section-button" aria-label="NDA — в разработке">
+        <img src="./assets/holding/case.svg" width="24" height="24" alt=""><span aria-hidden="true">В разработке</span>
+      </button>
+    </div>
+    <details class="contacts">
+      <summary class="pill">
+        <img src="./assets/holding/contact.svg" width="28" height="22" alt="">Связаться
+      </summary>
+      <div class="contact-options">
+        <a class="pill" href="https://t.me/PanKoloda">
+          <img src="./assets/icons/brand-telegram.svg" width="18" height="18" alt="">Телеграм
+        </a>
+        <a class="pill" href="mailto:kolodeznev.n@gmail.com">
+          <img src="./assets/icons/mail.svg" width="18" height="18" alt="">Почта
+        </a>
+      </div>
+    </details>
+  </footer>
+
+  <dialog class="viewer" aria-label="Презентация портфолио">
+    <div class="viewer-toolbar">
+      <button class="viewer-close" type="button" aria-label="Закрыть просмотр" autofocus>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7 5 5 5-5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="slides" tabindex="0" aria-label="Слайды презентации"></div>
+  </dialog>
+  <template id="portfolio-slides">
+        <figure class="slide" aria-label="Слайд 1 из 9">
+          <img src="./assets/holding/slide-1.webp" width="1600" height="900" alt="резюме + портфолио | 2026 kолодезнев никита product designer pankoloda kolodeznev.n@yandex.ru" loading="lazy" decoding="async">
+        </figure>
+        <figure class="slide" aria-label="Слайд 2 из 9">
+          <img src="./assets/holding/slide-2.webp" width="1600" height="900" alt="немного о себе Product DesignerВ дизайне более 5 лет. Специализируюсь на разработке цифровых продуктов для B2C и B2B сегментов, а также в контуре госструктур. Подхожу к дизайну системно, атомарно веду проекты. Работаю не только с UX/UI, но и в целом с CX продукта на основе паттернов поведения и трендов рынка. Есть практический опыт создания дизайн-систем с н" loading="lazy" decoding="async">
+        </figure>
+        <figure class="slide" aria-label="Слайд 3 из 9">
+          <img src="./assets/holding/slide-3.webp" width="1600" height="900" alt="результат Достижения Решение задачи бизнес-процесса. Проанализировал и внедрил решения, которые закрыли проблемы в работе с клиентами и посетителями музея, повысив процент посещаемости. Оптимизация сценариев. Новый сценарий взаимодействия с интерфейсом повысил оценку удобства интерфейса с 3,65 до 4,71. Логистика рабочего пространства. Пересобрал рабочее прос" loading="lazy" decoding="async">
+        </figure>
+        <figure class="slide" aria-label="Слайд 4 из 9">
+          <img src="./assets/holding/slide-4.webp" width="1600" height="900" alt="skills Hard Основной рабочий стек: Figma/Pixso, AI-ресурсы, Obsidian, kanban-система. Проектирование сценариев с зависимостями и создание интерактивных прототипов. Работа с дизайн-системами и библиотеками (атомарный подход, работа с токенами). Понимание аналитики и влияния дизайна на метрики Soft Балансирую между UX и сроками: знаю, где можно выпустить MVP, " loading="lazy" decoding="async">
+        </figure>
+        <figure class="slide" aria-label="Слайд 5 из 9">
+          <img src="./assets/holding/slide-5.webp" width="1600" height="900" alt="Музей МХАТ Спроектировал удобный сайт, который упростил поиск мероприятий и покупку билетов, повысил эффективность цифровых каналов музея и снизил нагрузку на сотрудников, консультирующих посетителей. 4К кейсу 4Официальный сайт Сайт периодиески обновлялся без авторского надзора Page 04 Name of Project www.projectwebsite.com" loading="lazy" decoding="async">
+          <a class="slide-link" style="--x:51.09375%;--y:21.52927%;--w:13.38328%;--h:6.38590%" href="https://www.figma.com/design/hCXrkDvTjqjXEMDtlwl01W/%D0%9A%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D0%B7%D0%BD%D0%B5%D0%B2-%7C-%D0%9A%D0%B5%D0%B9%D1%81%D1%8B-2026?node-id=0-1" target="_blank" rel="noopener noreferrer" aria-label="Открыть макет в Figma"></a>
+          <a class="slide-link" style="--x:66.51042%;--y:21.52927%;--w:18.51227%;--h:6.38590%" href="https://museummhat.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт museummhat.ru"></a>
+        </figure>
+        <figure class="slide" aria-label="Слайд 6 из 9">
+          <img src="./assets/holding/slide-6.webp" width="1600" height="900" alt="ВКС INDEX5 Проектировал функционал для ВКС-платформы: управление сотрудниками, конференции, отчёты, а также пользовательские сценарии, интерфейсы и компоненты дизайн‑системы — от прототипа до запуска. оин: tetgma.com Пароль: et45К кейсу 45INDEX5 Запланировать встречу Название встречи Index5 meeting – Иван Иванов Дата и время начала 14 февраля 11:45 Тип встре" loading="lazy" decoding="async">
+          <a class="slide-link" style="--x:51.09375%;--y:21.52927%;--w:13.38328%;--h:6.38590%" href="https://www.figma.com/design/hCXrkDvTjqjXEMDtlwl01W/%D0%9A%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D0%B7%D0%BD%D0%B5%D0%B2-%7C-%D0%9A%D0%B5%D0%B9%D1%81%D1%8B-2026?node-id=1-6947" target="_blank" rel="noopener noreferrer" aria-label="Открыть кейс ВКС-платформы в Figma"></a>
+          <a class="slide-link" style="--x:52.60417%;--y:23.32180%;--w:4.52296%;--h:2.80084%" href="https://www.figma.com/design/hCXrkDvTjqjXEMDtlwl01W/%D0%9A%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D0%B7%D0%BD%D0%B5%D0%B2-%7C-%D0%9A%D0%B5%D0%B9%D1%81%D1%8B-2026?node-id=12-35297&amp;t=Kku9vzIYH4YN91r4-1" target="_blank" rel="noopener noreferrer" aria-label="Открыть отдельный макет ВКС-платформы в Figma"></a>
+          <a class="slide-link" style="--x:66.25000%;--y:21.52927%;--w:13.38328%;--h:6.38590%" href="https://lk.index-5.ru/ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт lk.index-5.ru"></a>
+        </figure>
+        <figure class="slide" aria-label="Слайд 7 из 9">
+          <img src="./assets/holding/slide-7.webp" width="1600" height="900" alt="Среда возможностей Рефакторинг HR-платформы и портала корпоративного обучения в контуре Правительства Москвы. Исследовал потребности сотрудников, обновлял пользовательские сценарии и дизайн- систему, проектировал адаптивные страницы. Проект в процессе разработки. Могу рассказать про взаимодействие с командой, про процессы и результаты редизайнаNDA Page 04 Na" loading="lazy" decoding="async">
+        </figure>
+        <figure class="slide" aria-label="Слайд 8 из 9">
+          <img src="./assets/holding/slide-8.webp" width="1600" height="900" alt="+ о нескольких проектах кратко Система управления уборочной машиной UX-аналитика, поддержание стилистики, улучшение взаимодействие с интерфейсом. Сборка компонентов и их интеграция в UI-кит. ВКС и звонки для мессенджера Разработка адаптивов для мобильной и планшетной версии, используя дизайн-систему. Сервис для агентов по недвижимости Проектирование сценарие" loading="lazy" decoding="async">
+        </figure>
+        <figure class="slide" aria-label="Слайд 9 из 9">
+          <img src="./assets/holding/slide-9.webp" width="1600" height="900" alt="Спасибо!Буду рад ответить на любые интересующие вопросы и обсудить, как мой опыт поможет улучшить ваш продукт. С уважением, Колодезнев Никита pankoloda kolodeznev.n@yandex.ru" loading="lazy" decoding="async">
+        </figure>
+  </template>
 </body>
 </html>
